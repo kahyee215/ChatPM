@@ -4,15 +4,15 @@
 
 Pick up where you left off in Codex. ChatPM finds unfinished tasks in an old chat and keeps your next step on a task card.
 
-[![ChatPM homepage with a portfolio chat and its task card](./homepage-en.png)](https://kahyee215.github.io/ChatPM/en.html#how)
+[![ChatPM homepage with a portfolio chat and its task card](./homepage-en.png)](https://kahyee215.github.io/ChatPM/en.html)
 
-## [▶ Try the interactive demo](https://kahyee215.github.io/ChatPM/en.html#how)
+## [Explore the ChatPM website ↗](https://kahyee215.github.io/ChatPM/en.html)
 
 [Download for Mac](https://github.com/kahyee215/ChatPM/raw/refs/heads/main/docs/ChatPM-preview-arm64.dmg) · [Download the source](./ChatPM-0.1.1-source.zip?raw=true)
 
 The demo runs in your browser. The bilingual desktop preview **0.1.1** requires an Apple silicon Mac running macOS 15 or later and the Codex desktop app. If ChatPM helped you pick up a forgotten task, give it a **☆ Star** on GitHub.
 
-Working across several chats? Open **Manage Chats** from the menu bar to see their tasks together and pin the ones you want to tackle first. [Explore the task cards and chat overview](https://kahyee215.github.io/ChatPM/en.html#more).
+Working across several chats? Open **Manage Chats** from the menu bar to see their tasks together and pin the ones you want to tackle first. 
 
 ## Get started
 

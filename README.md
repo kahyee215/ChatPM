@@ -4,15 +4,15 @@
 
 ChatPM 帮你从 Codex 旧对话里找回待办，把目标和下一步留在任务卡上。隔天回来，还能接着做。
 
-[![ChatPM 官网首页：我哪记得住每条 AI 对话！](./homepage-zh.png)](https://kahyee215.github.io/ChatPM/#how)
+[![ChatPM 官网首页：我哪记得住每条 AI 对话！](./homepage-zh.png)](https://kahyee215.github.io/ChatPM/)
 
-## [▶ 在浏览器里试一遍](https://kahyee215.github.io/ChatPM/#how)
+## [探索 ChatPM 完整官网 ↗](https://kahyee215.github.io/ChatPM/)
 
 [下载 Mac 试用版](https://github.com/kahyee215/ChatPM/raw/refs/heads/main/docs/ChatPM-preview-arm64.dmg) · [下载源码](./ChatPM-0.1.1-source.zip?raw=true)
 
 公开试用版 **0.1.1**，支持中英文。桌面应用需要 Apple 芯片 Mac、macOS 15 或更高版本，以及 Codex 桌面端。浏览器演示可直接体验。如果 ChatPM 帮你找回了一件想做的事，欢迎点仓库右上角的 **☆ Star**。
 
-**同时开着好几条对话？** 从菜单栏打开任务管理，在「对话总览」里看各条对话的待办和进行中任务，还可以置顶当前最重要的一项。[查看三个窗口的互动图解](https://kahyee215.github.io/ChatPM/#more)
+**同时开着好几条对话？** 从菜单栏打开任务管理，在「对话总览」里看各条对话的待办和进行中任务，还可以置顶当前最重要的一项。
 
 ## 第一次使用
 
