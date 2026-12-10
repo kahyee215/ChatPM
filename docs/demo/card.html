@@ -1,0 +1,236 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><div id="ky-goal-window" lang="zh-CN">
+<header><span>Codex <small>/ 试用版</small></span><select aria-label="切换示例对话"></select><button data-act="reset" title="Reset" aria-label="重置示例">↺</button></header>
+<main><aside></aside><section class="thread"><small class="who">You</small><p class="question"></p><small class="who">Codex</small><p class="reply"></p><article hidden></article></section></main><p class="notice" role="status"></p></div>
+<style>
+#ky-goal-window{color-scheme:light;background:#fafafa;color:#292b2d;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;border:1px solid #dedfe0;border-radius:8px;overflow:hidden}
+#ky-goal-window *{box-sizing:border-box}#ky-goal-window header{display:flex;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid #e1e3e4;background:#f4f5f5}#ky-goal-window header span{margin-right:auto;font-weight:500}#ky-goal-window small{font-size:12px;color:#64696c}#ky-goal-window button,#ky-goal-window select,#ky-goal-window input{font:inherit;color:inherit}#ky-goal-window button,#ky-goal-window select{cursor:pointer;background:transparent;border:0}#ky-goal-window button:focus-visible,#ky-goal-window select:focus-visible{outline:2px solid #427b9c}#ky-goal-window main{padding:18px;min-height:300px;display:flow-root}#ky-goal-window aside{float:right;display:grid;justify-items:end;gap:6px;width:max-content;max-width:100%;margin:0 0 12px 14px}
+#ky-goal-window .glass{max-width:100%;background:rgba(255,255,255,.52);backdrop-filter:blur(16px);border:1px solid rgba(149,154,159,.24);border-radius:16px;box-shadow:0 3px 12px #2533440d,inset 0 1px #ffffffad;overflow:hidden}#ky-goal-window .pill{padding:5px 12px;font-size:13px}#ky-goal-window .items{border-top:1px solid #ddd;padding:7px 10px}#ky-goal-window .row,#ky-goal-window .actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#ky-goal-window .row{padding:4px 0}#ky-goal-window .row span:first-child{margin-right:auto}#ky-goal-window .act{border:1px solid var(--edge);border-radius:5px;padding:1px 6px;font-size:12px;background:var(--bg);color:var(--fg)}#ky-goal-window .yes{--bg:#e6f1e8;--fg:#266040;--edge:#c7dfcc}#ky-goal-window .ask{--bg:#fff4c7;--fg:#74570b;--edge:#e9dba3}#ky-goal-window .no{--bg:#fae9e8;--fg:#953d39;--edge:#e9cdcb}
+#ky-goal-window .thread{padding:6px 2px}#ky-goal-window .thread p{margin:4px 0 14px}#ky-goal-window article{clear:both;max-width:650px;padding:14px 16px;border:1px solid #dbdede;border-radius:8px;background:#ffffffb5}#ky-goal-window h3{font-size:16px;margin:0 0 10px;font-weight:550}#ky-goal-window .key{display:inline-block;min-width:72px;font-weight:500}#ky-goal-window ol{list-style:none;padding:0;counter-reset:step;margin:5px 0 12px}#ky-goal-window li{counter-increment:step;display:flex;align-items:center;gap:5px;margin:4px 0}#ky-goal-window li:before{content:counter(step);width:1.5em;text-align:center;color:#677174}#ky-goal-window .grip{cursor:grab;color:#788284}#ky-goal-window li input[type=text]{min-width:0;flex:1;border:1px solid #dadfde;background:#fff;border-radius:5px;padding:5px 7px}#ky-goal-window li button{padding:2px;color:#656d70}#ky-goal-window button:disabled{opacity:.3}#ky-goal-window .notice:empty{display:none}#ky-goal-window .notice{background:transparent;border:0;box-shadow:none;font-size:12px;padding:0 18px;color:#50645a;margin:0 0 8px}
+@media(max-width:550px){#ky-goal-window aside{float:none;margin:0 0 15px auto}#ky-goal-window main{padding:12px}#ky-goal-window article{padding:10px}#ky-goal-window .act{padding:4px 7px}}
+#ky-goal-window .taskhead{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 2px;width:100%;font-weight:500}
+#ky-goal-window code{font:12px ui-monospace,monospace;background:#eeefef;border-radius:4px;padding:2px 4px;white-space:nowrap}
+#ky-goal-window .taskhead code{margin-left:auto;color:#455a52}#ky-goal-window .body{padding:3px 6px 5px 15px;max-width:440px}
+#ky-goal-window .body p{margin:4px 0 8px}#ky-goal-window .body li{align-items:baseline;flex-wrap:wrap}
+#ky-goal-window .body li:before{content:counter(step) ".";width:auto;min-width:15px}#ky-goal-window .later{color:#727779}
+#ky-goal-window .edit{font-size:13px;border:1px solid #d8dddb;border-radius:4px}#ky-goal-window .taskrow+.taskrow{border-top:1px solid #e7e9e8}
+#ky-goal-window .bar,#ky-goal-window .line{display:flex;align-items:center;gap:3px}#ky-goal-window .bar{padding-right:6px}#ky-goal-window .bar .pill{margin-right:auto}#ky-goal-window .tool{display:inline-grid;place-items:center;min-width:24px;height:26px;border-radius:5px;padding:3px}#ky-goal-window .tool svg{width:15px;height:15px}#ky-goal-window .tool:hover{background:#e8eceb}#ky-goal-window .line .taskhead{flex:1;min-width:0}#ky-goal-window .faint{opacity:.35}#ky-goal-window .forked{color:#828689;background:#f1f2f2}#ky-goal-window .forked code{color:#828689}#ky-goal-window .body .actions{margin-top:10px}#ky-goal-window .neutral{--edge:#d6dbd9;--bg:#f2f4f3;--fg:#47554f}#ky-goal-window .adjustfield{width:100%;border:1px solid #d8dddb;border-radius:4px;padding:4px}#ky-goal-window .drawer{min-width:185px}
+#ky-goal-window .progressline{padding:0 0 6px 17px}#ky-goal-window .drawer hr{border:0;border-top:1px solid #d9dcde;margin:8px 0}#ky-goal-window .line .tool{flex:none}#ky-goal-window .taskhead{overflow-wrap:anywhere}#ky-goal-window .tool[aria-label="Adjust"]{font-weight:700}
+#ky-goal-window .dim{opacity:.48}#ky-goal-window .dim:hover{opacity:1}#ky-goal-window .taskhead{flex-wrap:wrap;gap:3px}#ky-goal-window .taskhead code{margin-left:0}#ky-goal-window .line [aria-label="Proceed"]{color:#26704b;background:#e6f2ea}#ky-goal-window .line [aria-label="Adjust"]{color:#806200;background:#fff3c7}#ky-goal-window .line [aria-label="Archive"]{color:#326c94;background:#e7f1fa}#ky-goal-window .line [aria-label="Remove"]{color:#a43e43;background:#f9e8e9}#ky-goal-window .record{display:flex;align-items:flex-start;gap:6px;padding:3px 0}#ky-goal-window .record details{flex:1}#ky-goal-window .record summary{cursor:pointer;list-style:none}#ky-goal-window .withicon{display:inline-flex;align-items:center;gap:4px}#ky-goal-window .withicon svg{width:13px;height:13px}
+#ky-goal-window{--icon-side:26px}
+#ky-goal-window :is(.tool,.grip,.edit,[data-act="reset"],.row .actions .act){width:var(--icon-side);height:var(--icon-side);min-width:var(--icon-side);flex:0 0 var(--icon-side);box-sizing:border-box;display:inline-grid;place-items:center;padding:0;line-height:1}
+@media(pointer:coarse){#ky-goal-window{--icon-side:40px}#ky-goal-window .taskhead{min-width:4em}}
+#ky-goal-window .bar .tool svg{width:17px;height:17px;stroke-width:1.8}#ky-goal-window .tool[aria-label="Adjust"] svg,#ky-goal-window .tool[aria-label="recover"] svg{width:16px;height:16px;stroke-width:1.8}
+.record summary{list-style:none;cursor:pointer}.record summary::-webkit-details-marker{display:none}.record summary::before{content:'▸';display:inline-block;width:1.1em}.record details[open]>summary::before{content:'▾'}
+#ky-goal-window .record .tool.recover{background:rgba(105,110,115,.14);border:1px solid rgba(95,100,105,.25);color:#50545a;border-radius:5px;font-size:16px}#ky-goal-window .record .tool.recover:hover,#ky-goal-window .record .tool.recover:focus-visible{background:rgba(105,110,115,.23)}
+#ky-goal-window .record{border-top:1px solid rgba(80,90,88,.14);padding:5px 0}#ky-goal-window .record details{min-width:0}#ky-goal-window .record summary{padding:4px 2px;font-weight:500;overflow-wrap:anywhere}#ky-goal-window .record summary .progressline{display:block;padding:4px 0 0 1.1em;font-weight:400}
+#ky-goal-window .explain{--bg:#f1eafa;--fg:#68418a;--edge:#d9c8e9}
+#ky-goal-window .steps-heading{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+#ky-goal-window .steps-heading .act{padding:2px 7px;font-size:12px}
+#ky-goal-window .actions.editor-actions{margin-top:12px}
+</style>
+<script src="bridge.js"></script><script src="localization.js"></script><script src="proceed.js"></script><script>
+(()=>{
+const r=document.getElementById('ky-goal-window'), q=s=>r.querySelector(s), e=(tag,txt)=>Object.assign(document.createElement(tag),{textContent:txt});
+let base=[];
+const fresh=()=>({titles:[],tasks:[],active:[[]],pending:[[]],chat:0,names:['ChatPM'],pins:[[]],archive:[[]],history:[[]],copy:[]});
+let s=fresh(),open='active',detail=0,drag=null,editing=false,draft=null,editor=null,work=null;
+function panelText(value){
+ return value.replace(/。+(?=[”’」』）)]*(?:\s*$|\s*\n))/g,'').replace(/。+[^\S\n]*/g,'；')
+}
+function restore(v){
+ if(v?.data && [3,4,5].includes(v.version)){
+   v=structuredClone(v);
+   const data=v.data;
+   if(data.titles)data.titles=data.titles.map(panelText);
+   data.copy=data.copy.map(pair=>pair.map(panelText));
+   for(const [id,steps] of data.tasks.entries())for(const step of steps){
+     const original=data.generated?.[id]?.progressSteps;
+     if(step.block && original?.some(x=>x.block===step.block) &&
+        !original.some(x=>x.block===step.block && panelText(x.text)===panelText(step.text)))step.block='';
+     step.text=panelText(step.text);if(step.block)step.block=panelText(step.block)
+   }
+ }
+if(v?.version===5&&Array.isArray(v.data?.titles)){s=structuredClone(v.data);base=s.titles.map((name,i)=>[name,...s.copy[i],s.tasks[i].map(step=>step.text)]);open="";detail=null;return}if([3,4].includes(v?.version)&&v.data?.tasks?.length===3){s=structuredClone(v.data);if(v.version===3){for(const text of base[0][3].slice(4))if(!s.tasks[0].some(step=>step.text===text))s.tasks[0].push({text,done:false,block:''})}for(const step of s.tasks[2])if(step.text==='选取关键结论')step.text=base[2][3][0];open='';detail=null;draft=null;editor=null;editing=false}}
+restore(window.openai?.widgetState?.privateContent);open=parent.demoMode()==='pending'?'pending':'active';detail=parent.demoMode()==='pending'?0:(s.active[0][0]??null);
+function save(){window.openai?.setWidgetState?.({privateContent:{version:s.titles?5:4,data:s},modelContent:null})?.catch(()=>{})}
+const btn=(html,cls,title,fn)=>{let b=e('button','');b.innerHTML=ui(html);b.className=cls;b.title=({'拖动排序':'Reorder','取消置顶':'Unpin','置顶':'Pin','确认调整':'Confirm','调整优先级':'Sort','归档':'Archives','历史':'History','查看详情':'Inspect','Add to In Progress':'Add','Keep in Pending':'Keep','结束编辑':'Done','编辑 Steps':'Edit','Adjust':'Edit'}[title]||title);b.title=ui(b.title);b.setAttribute('aria-label',title);b.onclick=fn;return b};
+function move(i,j){let a=work.steps;if(j<0||j>=a.length||i===j)return;a.splice(j,0,a.splice(i,1)[0]);draw()}
+function act(id,k){
+ editor=null;editing=false;
+ if(k==='inspect'){detail=id;open='pending';draw();return}
+ const chat=s.chat,items=s.pending[chat],index=items.indexOf(id);
+ if(index<0)return;
+ if(k!=='keep')items.splice(index,1);
+ if(k==='add'&&!s.active[chat].includes(id))s.active[chat].push(id);
+ detail=null;open='';note({add:'已加入 In Progress',keep:'已保留在 Pending',dismiss:'已忽略此项待办'}[k]);
+ if(k==='dismiss'){
+   (s.dismissedAt??={})[String(id)]=Date.now();
+   const expires=Date.now()+5000;
+   q('.notice').append(' ',btn('Undo','act neutral','Undo',()=>{
+     if(Date.now()>=expires||s.chat!==chat||items.includes(id)||s.active[chat].includes(id))return;
+     delete s.dismissedAt[String(id)];items.splice(Math.min(index,items.length),0,id);open='pending';note('已恢复到 Pending');refresh()
+   }))
+ }
+ refresh()
+}
+function actions(id,full){let d=e('div','');d.className='actions';[['✓','Add to <i>In Progress</i>','yes','add'],['?',full?'Keep in <i>Pending</i>':'查看详情','ask',full?'keep':'inspect'],['×','Dismiss','no','dismiss']].forEach(([sign,label,cls,k])=>d.append(btn(sign+(full?' '+label:''),'act '+cls,label.replace(/<[^>]+>/g,''),()=>act(id,k))));return d}
+const clean=(arr,id)=>arr.filter(x=>x!==id);
+// Lucide Static 0.468.0, ISC: keep the five task icons identical in standalone previews
+const taskIcons={"square-pen":"<svg aria-hidden=\"true\"  class=\"lucide lucide-square-pen\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\" />  <path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\" /></svg>","archive-restore":"<svg aria-hidden=\"true\"  class=\"lucide lucide-archive-restore\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />  <path d=\"M4 8v11a2 2 0 0 0 2 2h2\" />  <path d=\"M20 8v11a2 2 0 0 1-2 2h-2\" />  <path d=\"m9 15 3-3 3 3\" />  <path d=\"M12 12v9\" /></svg>","list-ordered":"<svg aria-hidden=\"true\"  class=\"lucide lucide-list-ordered\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M10 12h11\" />  <path d=\"M10 18h11\" />  <path d=\"M10 6h11\" />  <path d=\"M4 10h2\" />  <path d=\"M4 6h1v4\" />  <path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\" /></svg>","archive":"<svg aria-hidden=\"true\"  class=\"lucide lucide-archive\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />  <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" />  <path d=\"M10 12h4\" /></svg>","history":"<svg aria-hidden=\"true\"  class=\"lucide lucide-history\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />  <path d=\"M3 3v5h5\" />  <path d=\"M12 7v5l4 2\" /></svg>"};
+function tool(symbol,icon,title,fn){let b=btn(symbol,'tool',title,fn);if(taskIcons[icon])b.innerHTML=taskIcons[icon];else if(icon&&window.lucide)b.innerHTML='<i data-lucide="'+icon+'"></i>';return b}
+const noticeBox=q('.notice');let noticeTimeout;
+new MutationObserver(()=>{
+ clearTimeout(noticeTimeout);
+ if(noticeBox.hasChildNodes())noticeTimeout=setTimeout(()=>noticeBox.replaceChildren(),5000)
+}).observe(noticeBox,{childList:true});
+function note(t){noticeBox.textContent=ui(t)}
+function refresh(){save();draw()}
+async function orderMode(){
+if(!draft){draft={order:[...s.active[s.chat]],pins:[...s.pins[s.chat]],fork:[]};detail=null;editor=null;open='active'}
+else{if(draft.busy)return;const c=s.chat,plan=draft;plan.busy=true;r.inert=true;try{if(plan.fork.length){const cards=plan.fork.map(id=>({taskId:id,title:base[id][0],goal:s.copy[id][0],value:s.copy[id][1],steps:s.tasks[id]}));
+const bridge=window.webkit?.messageHandlers?.splitTask;
+if(!bridge)throw Error('请在 ChatPM 浮窗中拆分任务');
+const receipt=await bridge.postMessage(JSON.stringify(cards));
+note(receipt+'；新 chat 链接会显示在原对话')}else note('优先级已保存');s.active[c]=plan.order;s.pins[c]=plan.pins;draft=null;save()}catch(error){note(error.message||'拆分请求未确认')}finally{plan.busy=false;r.inert=false}}draw()}
+function transfer(id,where){
+ const c=s.chat,order=s.active[c],index=order.indexOf(id),pin=s.pins[c].indexOf(id),entry=[id,'已删除'];
+ s.active[c]=clean(order,id);s.pins[c]=clean(s.pins[c],id);
+ if(where==='archive')s.archive[c].push(id);else s.history[c].unshift(entry);
+ detail=null;editor=null;note(where==='archive'?'已归档':'已从本对话移除');refresh();
+ const undo=btn('Undo','act neutral','Undo',()=>{
+   if(c!==s.chat||s.active[c].includes(id)||draft)return;
+   if(where==='archive'){if(!s.archive[c].includes(id))return;s.archive[c]=clean(s.archive[c],id)}
+   else{if(!s.history[c].includes(entry))return;s.history[c]=s.history[c].filter(x=>x!==entry)}
+   if(pin>=0)s.pins[c].splice(Math.min(pin,s.pins[c].length),0,id);
+   s.active[c].splice(pin>=0?s.pins[c].indexOf(id):Math.max(s.pins[c].length,index),0,id);
+   note('已撤销');refresh()
+ });
+ q('.notice').append(' ',undo)
+}
+function finish(id){for(let c=0;c<s.names.length;c++){if(!s.active[c].includes(id)&&!s.archive[c].includes(id))continue;s.active[c]=clean(s.active[c],id);s.archive[c]=clean(s.archive[c],id);s.pins[c]=clean(s.pins[c],id);s.history[c].unshift([id,'已完成'])}editor=null;detail=null;note('所有节点已验收；任务已进入历史');refresh()}
+function compact(id){let d=e('div','');d.className='body';const t=s.tasks[id],st=t.find(step=>!step.done),done=t.filter(step=>step.done).length;for(let [key,txt] of [[ui('🎯 Goal'),s.copy[id][0]],[ui('💎 Value'),s.copy[id][1]],[ui('👣 Steps')+' ['+done+'/'+t.length+']',st?st.text:(t.length?ui('已验收'):ui('暂无步骤'))]]){let l=e('p','');l.append(e('code',key),'：',txt);d.append(l)}
+return d}
+window.chatpmApplyProceed=(job,result)=>{
+ if(editor!==null || draft)return null;
+ const receipt=applyProceed(s,job,result,false);refresh();note(receipt);return receipt
+};
+async function proceed(id,button,choice=""){
+ const native=window.webkit?.messageHandlers?.proceed;
+ if(native){
+   button.disabled=true;
+   try{note(await native.postMessage({id,chatIndex:s.chat,title:base[id][0],copy:s.copy[id],steps:s.tasks[id],choice}))}
+   catch(err){note(err.message||'推进未确认')}finally{button.disabled=false}
+   return
+ }
+ const t=s.tasks[id],step=t.find(x=>x.block&&!x.done)||t.find(x=>x.started&&!x.done)||t.find(x=>!x.done);
+ const prompt='『'+base[id][0]+'』Proceed ▶';
+ if(!window.openai?.sendFollowUpMessage){
+   if(!window.webkit?.messageHandlers?.copyRequest){note('当前预览没有连接 Codex 对话；未发送请求');return}
+   const request=prompt;
+   note('未连接真实 chat　');q('.notice').append(btn('复制推进请求','act neutral','Copy',()=>{window.webkit.messageHandlers.copyRequest.postMessage(request);note('已复制；请到目标 chat 粘贴并发送')}));return
+ }
+ button.disabled=true;try{
+   if(!window.webkit?.messageHandlers?.queue && window.openai.setWidgetState)await window.openai.setWidgetState({privateContent:{version:s.titles?5:4,data:s},modelContent:{task:base[id][0],goal:s.copy[id][0],step:step?.text,block:step?.block,intent:'只建议 2–3 个推进选项并推荐一项；不执行，不更改任务状态'}});
+   await window.openai.sendFollowUpMessage({prompt,title:prompt});
+ }catch{note('请求未发送；可再次点击 Proceed')}finally{button.disabled=false}
+}
+function taskRow(id){
+let row=e('div',''),line=e('div',''),staged=draft?.fork.includes(id);row.className='taskrow'+(staged?' forked':'');line.className='line';row.append(line);
+if(draft){let h=tool('⠿','grip-vertical','拖动排序',()=>{});h.draggable=true;h.ondragstart=ev=>{drag=id;ev.dataTransfer.setData('text/plain',String(id))};h.ondragend=()=>drag=null;
+let reorder=(from,to)=>{if(from===to||from==null||draft.pins.includes(from)!==draft.pins.includes(to))return;let o=draft.order,j=o.indexOf(to);o.splice(o.indexOf(from),1);o.splice(j,0,from);draw()};row.ondragover=ev=>ev.preventDefault();row.ondrop=ev=>{ev.preventDefault();reorder(drag,id);drag=null};h.onkeydown=ev=>{if(!['ArrowUp','ArrowDown'].includes(ev.key))return;ev.preventDefault();let to=draft.order[draft.order.indexOf(id)+(ev.key==='ArrowUp'?-1:1)];if(to!=null)reorder(id,to)};line.append(h)}
+let shown=detail===id&&!draft,b=btn('','taskhead',base[id][0],()=>{detail=shown?null:id;editor=null;editing=false;draw()});b.textContent=(draft?'':shown?'▾ ':'▸ ')+base[id][0];b.title=shown?ui('Collapse'):ui('Expand');b.disabled=!!draft;b.setAttribute('aria-expanded',!!shown);line.append(b);
+if(draft){let pinned=draft.pins.includes(id),pin=tool('📌',null,pinned?'取消置顶':'置顶',()=>{draft.pins=pinned?clean(draft.pins,id):[id,...draft.pins];let o=clean(draft.order,id);o.splice(pinned?o.filter(x=>draft.pins.includes(x)).length:0,0,id);draft.order=o;draw()});if(!pinned)pin.classList.add('faint');pin.disabled=staged;let edit=tool('✏️',null,'Adjust',()=>startEdit(id));edit.disabled=staged;line.append(edit,pin,tool(staged?'↺':'🔀',null,staged?'取消拆分':'拆到新 chat',()=>{draft.fork=staged?clean(draft.fork,id):[...draft.fork,id];draw()}))}
+else if(s.pins[s.chat].includes(id)){line.append(tool('📌',null,'取消置顶',()=>{s.pins[s.chat]=clean(s.pins[s.chat],id);let a=clean(s.active[s.chat],id);a.splice(s.pins[s.chat].length,0,id);s.active[s.chat]=a;refresh()}))}
+if(!draft){let go=tool('▷','play','Proceed',ev=>proceed(id,ev.currentTarget));line.append(go,tool('▤','archive','Archive',()=>transfer(id,'archive')),tool('×','x','Remove',()=>transfer(id,'history')))}
+let prog=e('div','');prog.className='progressline';prog.append(e('code',s.tasks[id].map(x=>x.done?'■':'□').join(' ')));if(shown){b.append(e('small','｜'),prog.firstChild)}else row.append(prog);if(shown)row.append(compact(id));
+if(shown && s.proceedApplied?.[id]){
+ if(!s.proceedReview?.[id])for(const option of s.proceedOptions?.[id]||[]){
+   const action=btn('','act neutral',option,ev=>proceed(id,ev.currentTarget,option));
+   action.textContent=option;row.append(action)
+ }
+}
+const review=s.proceedReview?.[id];
+if(review&&!draft){
+ row.append(e('small',ui('建议更新步骤')));
+ for(const step of review.result.steps)row.append(e('div',(step.done?'☑ ':'□ ')+step.text+(step.block?'｜'+step.block:'')));
+ row.append(btn('采用建议步骤','act yes','采用建议步骤',()=>{note(applyProceed(s,review.job,review.result,true));refresh()}),
+ btn('保留我的步骤','act neutral','保留我的步骤',()=>{delete s.proceedReview[id];refresh()}))
+}
+return row}
+function draw(){let sel=q('select');sel.replaceChildren(...s.names.map(n=>e('option',n)));sel.selectedIndex=s.chat;sel.disabled=!!draft;q('.question').textContent=['打开一个对话，我想马上知道还有什么没做','我想知道哪些偏好已经确认'][s.chat]||s.names[s.chat];q('.reply').textContent=['先用这个对话试目标卡，再到另一个对话核对进度','先看确认过的记录，再决定哪一条需要更新'][s.chat]||'已接续任务和节点记录';let a=q('aside');a.replaceChildren();
+for(let [k,label] of [['active',ui('🚧 In Progress')],['pending',ui('🚥 Pending')]]){let ids=s[k][s.chat];if(!ids.length&&k==='pending')continue;
+let box=e('div','');box.className='glass';let bar=e('div','');bar.className='bar';box.append(bar);let b=btn(label+' · '+ids.length,'pill',label,()=>{open=open===k?'':k;detail=null;editor=null;editing=false;draw()});b.disabled=!!draft;b.setAttribute('aria-expanded',open===k||(k==='active'&&['archive','history'].includes(open)));b.title=b.getAttribute('aria-expanded')==='true'?ui('Collapse'):ui('Expand');bar.append(b);b.classList.toggle('dim',k==='active'&&['archive','history'].includes(open));
+if(k==='active'&&['active','archive','history'].includes(open)){let sort=tool(draft?'✓':'✎',draft?'check':'square-pen',draft?'确认调整':'Edit',orderMode);sort.disabled=open!=='active';bar.append(sort);
+for(let [view,glyph,ic,title] of [['archive','▤','archive','归档'],['history','◷','history','历史']]){let v=tool(glyph,ic,title,()=>{open=open===view?'active':view;editor=null;detail=null;draw()});v.disabled=!!draft;v.classList.toggle('dim',open!=='active'&&open!==view);v.setAttribute('aria-pressed',open===view);bar.append(v)}}
+if(k==='active'&&['archive','history'].includes(open)){let d=e('div','');d.className='items drawer';let arr=s[open][s.chat];if(open==='archive'){d.append(e('code',ui('Archives')+' ('+arr.length+')'));arr.forEach(id=>d.append(record(id,'archive')))}
+else{for(let [status,name] of [['已完成','Completed'],['已删除','Deleted']]){let group=arr.filter(x=>x[1]===status);if(name==='Deleted')d.append(e('hr',''));d.append(e('code',ui(name)+' ('+group.length+')'));group.forEach(entry=>d.append(record(entry[0],name,entry)))}}
+box.append(d)}
+if(open===k){let list=e('div','');list.className='items';if(!ids.length)list.append(e('small',ui('暂无进行中的任务')));(k==='active'&&draft?draft.order:ids).forEach(id=>{if(k==='active'){list.append(taskRow(id));return}let row=e('div','');row.className='row';row.append(e('span',(s.active.flat().includes(id)?ui('↔ 关联　'):ui('＋ 新建　'))+base[id][0]),actions(id,false));list.append(row)});box.append(list)}a.append(box)}
+let v=q('article');v.replaceChildren();let id=editor??detail;v.hidden=id==null||(editor==null&&s.active[s.chat].includes(id));if(!v.hidden){v.append(taskHeading(id,editor!==null),body(id,editor!==null));if(editor===null){v.append(actions(id,true))}else v.append(editorActions(id))}
+window.lucide?.createIcons?.({attrs:{width:15,height:15}})}
+function record(id,kind,entry){
+ const wrap=e('div',''),line=e('div',''),details=e('details',''),title=e('summary',base[id][0]);line.className='record';
+ if(kind==='archive'){const progress=e('span','');progress.className='progressline';progress.append(e('code',s.tasks[id].map(x=>x.done?'■':'□').join(' ')));title.append(progress)}
+ details.append(title,compact(id));line.append(details);wrap.append(line);
+ if(kind!=='Completed'){let recover=tool('↺',null,'recover',()=>{let c=s.chat;if(kind==='archive')s.archive[c]=clean(s.archive[c],id);else s.history[c]=s.history[c].filter(x=>x!==entry);if(!s.active[c].includes(id))s.active[c].push(id);note('已回到 In Progress');refresh()});recover.classList.add('recover');line.append(recover)}return wrap
+}
+function taskHeading(id,editable){
+ const h=e('h3','');
+ if(editable){
+   const field=e('input','');field.className='adjustfield';field.value=work.title;field.setAttribute('aria-label','任务标题');
+   field.oninput=()=>{work.title=field.value};h.append(field)
+ }else{
+   h.append(document.createTextNode(base[id][0]+' '),tool('✎','square-pen','Edit task',()=>startEdit(id)))
+ }
+ return h
+}
+function startEdit(id){editor=id;work={title:base[id][0],copy:[...s.copy[id]],steps:s.tasks[id].map(x=>({...x}))};editing=true;detail=null;open='';draw();q('article').scrollIntoView({block:'nearest'})}
+function editorActions(id){
+ const d=e('div','');d.className='actions editor-actions';const active=s.active[s.chat].includes(id);
+ function close(commit){if(commit){const title=panelText(work.title.trim());if(!title){note('请输入任务标题');q('input[aria-label="任务标题"]').focus();return}
+ const empty=work.steps.findIndex(step=>!panelText(step.text.trim()));
+ if(empty>=0){note('请填写或移除空白步骤');q('input[aria-label="步骤 '+(empty+1)+'"]').focus();return}
+ if(s.proceedOptions && JSON.stringify(work.steps)!==JSON.stringify(s.tasks[id]))delete s.proceedOptions[id];
+ s.titles??=base.map(t=>t[0]);s.titles[id]=title;base[id][0]=title;s.copy[id]=work.copy.map(panelText);s.tasks[id]=work.steps.map(step=>({...step,text:panelText(step.text),block:panelText(step.block||'')}))}editor=null;work=null;editing=false;if(commit&&active&&s.tasks[id].length>0&&s.tasks[id].every(x=>x.done)){if(draft){draft.order=clean(draft.order,id);draft.pins=clean(draft.pins,id);draft.fork=clean(draft.fork,id)}finish(id);return}detail=id;open=active?'active':'';if(commit)save();draw()}
+ function item(label,icon,glyph,cls,fn){let b=tool(glyph,icon,label,fn);b.className='act withicon '+cls;b.append(' '+ui(label));d.append(b)}
+ item('Save','save','✓','yes',()=>close(true));item('Cancel','x','×','neutral',()=>close(false));item('Explain','message-circle','↗','explain',async ev=>{
+ let b=ev.currentTarget;if(!window.openai?.sendFollowUpMessage){note('请在 Codex 对话中使用 Explain');return}
+ const title=work.title.trim()||base[id][0];
+ const prompt='『'+title+'』Explain ↗';
+ const context={task:title,goal:work.copy[0],value:work.copy[1],steps:work.steps.map(x=>({...x})),status:'编辑预览，不代表已保存',format:'用简短中文解释任务，严格按以下顺序分段。第一行只写加粗的『实际任务标题』。第二段以加粗的痛点：开头，用用户真实遇到的一件事说清哪里不便、造成什么具体后果。第三段写「→ 你会得到**实际交付物名称**：一句话点明它如何解决上述问题」；只加粗具体产物。接着写加粗的「应用场景｜具体时刻」，结合该用户在对话中已知的经历，分别用两个普通项目符号写 Before：和 After：，不用行内代码。紧接着给一张具体示例图：优先用 Visualize 在对话中展示真实使用场景的前后对照；涉及界面就画出相同操作前后用户实际看到的界面，标清变化。无法使用时嵌入可见图片或渲染图。最后单独写加粗的当前卡点：和一句有依据的说明。仅解释，可绘制说明图，不执行卡片任务'};
+ b.disabled=true;try{
+   const native=window.webkit?.messageHandlers?.explain;
+   if(native){
+     note('正在发送 Explain');
+     note(await native.postMessage(JSON.stringify(context)));return
+   }
+   if(!window.openai.setWidgetState){note('无法传递当前卡片；未发送');return}
+   await window.openai.setWidgetState({privateContent:{version:s.titles?5:4,data:s},modelContent:context});
+   await window.openai.sendFollowUpMessage({prompt,title:prompt})
+ }catch(error){note(error?.message||'未能发送 Explain；请重试')}finally{b.disabled=false}
+ });return d
+}
+function body(id,active){
+let v=e('div','');v.className='body';
+for(let [key,t] of [[ui('🎯 Goal'),(active?work.copy:s.copy[id])[0]],[ui('💎 Value'),(active?work.copy:s.copy[id])[1]]]){let p=e('p','');p.append(e('code',key),'：');if(active){let field=e('input','');field.className='adjustfield';field.value=t;field.maxLength=160;field.setAttribute('aria-label',key);field.oninput=()=>{(active?work.copy:s.copy[id])[key===ui('🎯 Goal')?0:1]=field.value};p.append(field)}else p.append(t);v.append(p)}
+let h=e('div','');h.append(e('code',ui('👣 Steps')));v.append(h);
+let list=e('ol',''),steps=active?work.steps:s.tasks[id],current=steps.findIndex(st=>!st.done);
+steps.forEach((st,i)=>{let li=e('li','');if(!editing){
+let text=e('span',st.text);li.append(text);
+if(st.done)li.append(e('small',ui('✅ 已验收')));else if(active&&(st.block||i===current)){let note=e('small','🚧 '+(st.block?ui('卡点：')+st.block:ui('进行中')));li.append(note)}else li.className='later';
+}else{let gr=e('button','⠿');gr.className='grip';gr.draggable=true;gr.title=ui('Reorder');gr.setAttribute('aria-description','Use the arrow keys to reorder');gr.setAttribute('aria-label','移动步骤 '+(i+1));gr.ondragstart=ev=>{drag=i;ev.dataTransfer.setData('text/plain',String(i))};gr.ondragend=()=>drag=null;gr.onkeydown=ev=>{if(['ArrowUp','ArrowDown'].includes(ev.key)){ev.preventDefault();let j=i+(ev.key==='ArrowUp'?-1:1);if(j>=0&&j<steps.length){move(i,j);r.querySelectorAll('.grip')[j]?.focus()}}};li.ondragover=ev=>ev.preventDefault();li.ondrop=ev=>{ev.preventDefault();if(drag!==null)move(drag,i);drag=null};li.append(gr);
+if(active&&s.active[s.chat].includes(id)){let c=e('input','');c.type='checkbox';c.checked=st.done;c.setAttribute('aria-label','节点已验收');c.onchange=()=>{st.done=c.checked;st.manualCheck=true;st.block='';draw()};li.append(c)}
+let input=e('input','');input.type='text';input.maxLength=120;input.value=st.text;input.setAttribute('aria-label','步骤 '+(i+1));input.oninput=()=>{st.text=input.value;st.block='';delete st.started};li.append(input);
+ const remove=btn('−','act neutral','删除步骤 '+(i+1),()=>{steps.splice(i,1);draw()});li.append(remove)
+}list.append(li)});v.append(list);
+if(active){const add=btn('＋ 添加步骤','act neutral','添加步骤',()=>{
+ steps.push({text:'',done:false,block:''});draw();q('input[aria-label="步骤 '+steps.length+'"]').focus()
+});h.className='steps-heading';h.append(add)}
+return v}
+q('select').onchange=ev=>{s.chat=ev.target.selectedIndex;editor=null;editing=false;detail=null;open='';q('.notice').textContent='';save();draw()};q('[data-act=reset]').onclick=()=>{s=fresh();draft=null;editor=null;detail=0;open='active';editing=false;q('.notice').textContent='已重置试用数据';save();draw()};window.addEventListener('openai:set_globals',ev=>{let v=ev.detail?.globals?.widgetState?.privateContent;if(v&&JSON.stringify(s)!==JSON.stringify(v.data)){restore(v);draw()}});draw()
+})();
+</script>
+<style>html,body{margin:0;background:transparent}#ky-goal-window{width:max-content;max-width:440px;margin-left:auto;background:transparent;border:0}#ky-goal-window header,#ky-goal-window .thread>:not(article),#ky-goal-window .thread:not(:has(article:not([hidden]))){display:none}
+        #ky-goal-window main{min-height:0;padding:4px}#ky-goal-window aside{float:none;margin:0 0 0 auto}#ky-goal-window .glass{background:rgba(250,250,250,.95)}#ky-goal-window article{background:#fafafa}#ky-goal-window .notice:empty{display:none}#ky-goal-window:has(.items),#ky-goal-window:has(article:not([hidden])){width:430px}#ky-goal-window aside:has(.items){width:100%}#ky-goal-window .glass:has(.items){width:100%}
+        
+#ky-goal-window{max-width:100%!important}#ky-goal-window .items{overflow-wrap:anywhere}</style><script>const l=document.createElement("small");l.textContent=parent.chatName();l.style.cssText="display:block;text-align:right;padding:0 6px;max-width:22ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto";document.querySelector("#ky-goal-window main").prepend(l)</script>
