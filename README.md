@@ -8,6 +8,13 @@ ChatPM 帮你从 Codex 旧对话里找回待办，把目标和下一步留在任
 
 ## [探索 ChatPM 完整官网 ↗](https://kahyee215.github.io/ChatPM/)
 
+| 没有 ChatPM | 有 ChatPM |
+| --- | --- |
+| 翻聊天记录找那句「回头试试」，翻到怀疑人生。 | Pending 里躺着候选，你只需要点「跟进」或「算了」。 |
+| 新开对话，把背景、目标、已经做过的事再解释一遍。 | 推进时带着卡片和原对话继续，不说第二遍背景。 |
+| to-do 散在七八个窗口，没有一个地方说得清进度。 | 一个面板看全部：进行中、待确认、已归档，清清楚楚。 |
+| 收藏夹越存越焦虑：存了 200 条，真正做完的没有几条。 | 每张卡都有下一步。收藏夹负责灵感，ChatPM 负责收尾。 |
+
 [下载 Mac 试用版](https://github.com/kahyee215/ChatPM/raw/refs/heads/main/docs/ChatPM-preview-arm64.dmg) · [下载源码](./ChatPM-0.1.1-source.zip?raw=true)
 
 公开试用版 **0.1.1**，支持中英文。桌面应用需要 Apple 芯片 Mac、macOS 15 或更高版本，以及 Codex 桌面端。浏览器演示可直接体验。如果 ChatPM 帮你找回了一件想做的事，欢迎点仓库右上角的 **☆ Star**。
