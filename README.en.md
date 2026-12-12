@@ -15,7 +15,7 @@ Pick up where you left off in Codex. ChatPM finds unfinished tasks in an old cha
 | Tasks live in seven different windows. None tells the whole story. | See active, pending and archived tasks in one place. |
 | Two hundred bookmarks. How many did you actually try? | Each card has a next step. Turn a saved idea into finished work. |
 
-[Download for Mac](https://github.com/kahyee215/ChatPM/raw/refs/heads/main/docs/ChatPM-preview-arm64.dmg) · [Download the source](./ChatPM-0.1.1-source.zip?raw=true)
+[Try the browser demo](https://kahyee215.github.io/ChatPM/en.html#how) · [Download for Mac](https://github.com/kahyee215/ChatPM/raw/refs/heads/main/docs/ChatPM-preview-arm64.dmg) · [Download the source](./ChatPM-0.1.1-source.zip?raw=true)
 
 The demo runs in your browser. The bilingual desktop preview **0.1.1** requires an Apple silicon Mac running macOS 15 or later and the Codex desktop app. If ChatPM helped you pick up a forgotten task, give it a **☆ Star** on GitHub.
 
