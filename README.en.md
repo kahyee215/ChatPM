@@ -4,6 +4,8 @@
 
 Pick up where you left off in Codex. ChatPM finds unfinished tasks in an old chat and keeps your next step on a task card.
 
+[Download the Codex plugin 0.3.0 (ZIP)](https://kahyee215.github.io/ChatPM/ChatPM-Local-0.3.0.zip) · [Installation guide](https://kahyee215.github.io/ChatPM/en.html#plugin)
+
 [![ChatPM homepage with a portfolio chat and its task card](./homepage-en.png)](https://kahyee215.github.io/ChatPM/en.html)
 
 ## [Explore the ChatPM website ↗](https://kahyee215.github.io/ChatPM/en.html)

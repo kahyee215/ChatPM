@@ -1,0 +1,16 @@
+.plugin-jump{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font-weight:650;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:5px}
+.plugin-install{max-width:760px;margin:64px auto 0;border-top:1px solid #ffffff40;padding-top:40px;text-align:left;scroll-margin-top:84px;color:inherit}
+.plugin-install .pi-head,.plugin-install .pi-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.plugin-install h3{font-weight:700;line-height:1.2;margin:0;font-size:clamp(23px,3vw,31px);letter-spacing:-.035em}
+.plugin-install .pi-get{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:12px 20px;background:#a9d9fa;color:#192532;border-radius:32px}
+.plugin-install .pi-get:hover{background:#d1ecff}
+.plugin-install p{margin:14px 0;max-width:none;font-size:15px;line-height:1.7}
+.plugin-install .pi-actions{gap:12px;justify-content:flex-start}
+.plugin-install .pi-copy{background:transparent;color:inherit;border:1px solid currentColor;border-radius:30px;font:inherit;font-size:14px;padding:9px 16px;cursor:pointer}
+.plugin-install .pi-more,.plugin-install summary{font-size:14px;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.plugin-install details{margin-top:16px}
+.plugin-install pre{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.plugin-install .pi-prompt{color:inherit;padding:12px 16px;border-left:3px solid #83bde7;background:#899ab421;user-select:all}
+section[lang] .plugin-install{margin:24px 0;padding:0 0 24px;border:0;border-bottom:1px solid #8885}
+section[lang] .plugin-install h3{font-size:20px}
+@media(max-width:760px){#top .hero-grid{grid-template-columns:minmax(0,1fr)}#top .hero-copy{min-width:0}#top .hero-actions{flex-wrap:wrap}#top .hero-copy p{overflow-wrap:anywhere}}

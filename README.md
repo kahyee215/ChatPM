@@ -4,6 +4,8 @@
 
 ChatPM 帮你从 Codex 旧对话里找回待办，把目标和下一步留在任务卡上。隔天回来，还能接着做。
 
+[下载 Codex 插件 0.3.0（ZIP）](https://kahyee215.github.io/ChatPM/ChatPM-Local-0.3.0.zip) · [安装说明](https://kahyee215.github.io/ChatPM/#plugin)
+
 [![ChatPM 官网首页：我哪记得住每条 AI 对话！](./homepage-zh.png)](https://kahyee215.github.io/ChatPM/)
 
 ## [探索 ChatPM 完整官网 ↗](https://kahyee215.github.io/ChatPM/)
